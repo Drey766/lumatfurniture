@@ -1,0 +1,176 @@
+/* ── Tailwind Directives ───────────────────────────────────────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Resets & Root Styles ────────────────────────────────────────── */
+@layer base {
+  :root {
+    --font-playfair: "Playfair Display", Georgia, serif;
+    --font-dm-sans: "DM Sans", system-ui, sans-serif;
+  }
+
+  html {
+    @apply bg-brand-white text-brand-dark;
+    font-family: var(--font-dm-sans);
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-brand-light; }
+  ::-webkit-scrollbar-thumb { @apply bg-brand-beige rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand-muted; }
+  ::selection { @apply bg-brand-wood text-white; }
+}
+
+/* ── Reusable Component Classes ───────────────────────────────────────── */
+@layer components {
+
+  /* Primary CTA */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-brand-wood text-white font-body font-medium
+           px-6 py-3 rounded-lg transition-all duration-200
+           hover:bg-brand-wood-light active:bg-brand-wood-dark
+           disabled:opacity-50 disabled:cursor-not-allowed
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-brand-wood focus-visible:ring-offset-2;
+  }
+
+  /* Outline CTA */
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           border-2 border-brand-wood text-brand-wood font-body font-medium
+           px-6 py-3 rounded-lg bg-transparent transition-all duration-200
+           hover:bg-brand-wood hover:text-white active:bg-brand-wood-dark
+           disabled:opacity-50 disabled:cursor-not-allowed
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-brand-wood focus-visible:ring-offset-2;
+  }
+
+  /* Ghost */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-brand-dark font-body font-medium
+           px-4 py-2 rounded-lg bg-transparent transition-all duration-200
+           hover:bg-brand-light hover:text-brand-wood
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-brand-beige;
+  }
+
+  /* Dark CTA */
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2
+           bg-white text-brand-charcoal font-body font-semibold
+           px-6 py-3 rounded-lg transition-all duration-200
+           hover:bg-brand-light
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-white focus-visible:ring-offset-2
+           focus-visible:ring-offset-brand-charcoal;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full bg-white border border-brand-beige text-brand-dark
+           font-body text-sm placeholder:text-brand-muted
+           px-4 py-3 rounded-lg transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-brand-wood
+           focus:border-brand-wood;
+  }
+
+  /* Label */
+  .label {
+    @apply block text-xs font-medium uppercase tracking-wider
+           text-brand-muted mb-1.5;
+  }
+
+  /* Base card */
+  .card {
+    @apply bg-brand-light border border-brand-beige rounded-xl overflow-hidden;
+  }
+
+  /* Card hover — opacity modifiers on custom tokens cannot be used in
+     @apply, so hover border/shadow are set with plain CSS outside @apply */
+  .card-hover {
+    @apply card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+  .card-hover:hover {
+    border-color: rgba(139, 69, 19, 0.3);
+    box-shadow: 0 10px 25px -5px rgba(139, 69, 19, 0.1);
+  }
+
+  /* Layout helpers */
+  .container-site {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Eyebrow label with decorative leading line */
+  .section-tag {
+    @apply inline-flex items-center gap-3 text-xs font-medium
+           uppercase tracking-[0.15em] text-brand-muted mb-4;
+  }
+  .section-tag::before {
+    content: "";
+    @apply block w-8 h-px bg-brand-wood;
+  }
+
+  /* Badges — opacity modifiers replaced with rgba() */
+  .badge-new {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-semibold text-brand-gold;
+    background-color: rgba(201, 168, 76, 0.15);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+  }
+  .badge-sale {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-semibold bg-red-100 text-red-700 border border-red-200;
+  }
+  .badge-featured {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full
+           text-xs font-semibold bg-brand-charcoal text-brand-gold;
+  }
+
+  /* Prose — all opacity modifiers replaced with rgba() of brand-dark (#1C1209) */
+  .prose-article {
+    @apply font-body leading-relaxed;
+    color: rgba(28, 18, 9, 0.9);
+  }
+  .prose-article h2 {
+    @apply font-display text-2xl font-bold text-brand-dark mt-10 mb-4;
+  }
+  .prose-article h3 {
+    @apply font-display text-xl font-semibold text-brand-dark mt-8 mb-3;
+  }
+  .prose-article p {
+    @apply mb-5 text-base;
+    color: rgba(28, 18, 9, 0.85);
+  }
+  .prose-article ul {
+    @apply list-disc list-inside space-y-2 mb-5 pl-4;
+    color: rgba(28, 18, 9, 0.85);
+  }
+  .prose-article li {
+    @apply text-base;
+  }
+  .prose-article blockquote {
+    @apply border-l-4 border-brand-wood bg-brand-light rounded-r-lg px-6 py-4 my-6 italic;
+    color: rgba(28, 18, 9, 0.8);
+  }
+
+  /* Tip box — brand-wood (#8B4513) at 8% bg, 20% border */
+  .prose-article .tip {
+    @apply rounded-xl px-6 py-4 my-6;
+    background-color: rgba(139, 69, 19, 0.08);
+    border: 1px solid rgba(139, 69, 19, 0.2);
+  }
+  .prose-article .tip p {
+    @apply mb-0 text-brand-dark font-medium;
+  }
+  .prose-article a {
+    @apply text-brand-wood underline underline-offset-2
+           hover:text-brand-wood-dark transition-colors;
+  }
+}
